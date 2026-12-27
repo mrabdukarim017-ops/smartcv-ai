@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartCV AI - Resume Builder</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f5fb;color:#20243a}
+header{background:#fff;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-size:23px;font-weight:800;color:#635bdb}
+.logo span{color:#20243a}
+.hero{text-align:center;padding:40px 15px 25px}
+.hero h1{font-size:32px;margin:0 0 12px}
+.hero p{color:#777;line-height:1.6}
+.container{max-width:1050px;margin:20px auto;padding:15px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.panel,.resume{background:white;border-radius:16px;padding:22px;box-shadow:0 5px 25px #20243a0c}
+h2{font-size:20px;margin-top:0}
+label{display:block;font-size:13px;font-weight:bold;margin:15px 0 7px}
+input,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:8px;font-size:14px;font-family:inherit}
+textarea{min-height:85px;resize:vertical}
+button{border:0;border-radius:9px;padding:14px 18px;background:#635bdb;color:white;font-weight:bold;font-size:14px;cursor:pointer}
+button:hover{background:#5149c4}
+.download{width:100%;margin-top:18px}
+.resume{padding:30px;min-height:520px}
+.resume h1{font-size:29px;color:#272b45;margin:0 0 7px}
+.resume h3{font-size:14px;color:#635bdb;margin:25px 0 8px;text-transform:uppercase;letter-spacing:1px}
+.resume p{font-size:13px;line-height:1.7;color:#555;white-space:pre-wrap}
+.contact{font-size:12px;color:#777;line-height:1.8}
+.line{height:3px;background:#635bdb;width:55px;margin:12px 0 20px}
+footer{text-align:center;padding:25px;color:#888;font-size:12px}
+@media(max-width:700px){.container{grid-template-columns:1fr;padding:12px}.hero h1{font-size:27px}.resume{min-height:450px}}
+@media print{
+body{background:white}
+header,.hero,.panel,footer,.download{display:none!important}
+.container{display:block;margin:0;padding:0}
+.resume{box-shadow:none;border:0;padding:25px;min-height:0}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SmartCV <span>AI</span></div>
+<div style="font-size:12px;color:#777">Free Resume Builder</div>
+</header>
+
+<section class="hero">
+<h1>Create Your Professional CV</h1>
+<p>Build a professional resume in minutes.<br>Simple, clean and ready for your next opportunity.</p>
+</section>
+
+<main class="container">
+<section class="panel">
+<h2>Your Information</h2>
+
+<label>Full Name</label>
+<input id="name" placeholder="John Smith">
+
+<label>Professional Title</label>
+<input id="job" placeholder="Marketing Specialist">
+
+<label>Email Address</label>
+<input id="email" placeholder="john@example.com">
+
+<label>Phone Number</label>
+<input id="phone" placeholder="+1 123 456 7890">
+
+<label>Location</label>
+<input id="location" placeholder="New York, USA">
+
+<label>Professional Summary</label>
+<textarea id="summary" placeholder="Write a short introduction about yourself..."></textarea>
+
+<label>Work Experience</label>
+<textarea id="experience" placeholder="Company Name - Job Title&#10;Describe your responsibilities and achievements."></textarea>
+
+<label>Education</label>
+<textarea id="education" placeholder="University or School&#10;Degree and graduation year"></textarea>
+
+<label>Skills</label>
+<textarea id="skills" placeholder="Communication, Leadership, Microsoft Office..."></textarea>
+
+<button class="download" onclick="window.print()">Download CV as PDF ↓</button>
+</section>
+
+<section class="resume" id="resume">
+<div style="font-size:11px;color:#635bdb;font-weight:bold;letter-spacing:2px">PROFESSIONAL RESUME</div>
+<h1 id="v-name">Your Name</h1>
+<div id="v-job" style="color:#635bdb;font-size:16px">Your Professional Title</div>
+<div class="line"></div>
+<div class="contact" id="v-contact">Email address · Phone number · Location</div>
+
+<h3>Profile</h3>
+<p id="v-summary">Your professional summary will appear here.</p>
+
+<h3>Experience</h3>
+<p id="v-experience">Your work experience will appear here.</p>
+
+<h3>Education</h3>
+<p id="v-education">Your education will appear here.</p>
+
+<h3>Skills</h3>
+<p id="v-skills">Your skills will appear here.</p>
+</section>
+</main>
+
+<footer>© 2026 SmartCV AI. Build your future.</footer>
+
+<script>
+const fields=["name","job","email","phone","location","summary","experience","education","skills"];
+
+function updateCV(){
+const get=id=>document.getElementById(id).value.trim();
+
+document.getElementById("v-name").textContent=get("name")||"Your Name";
+document.getElementById("v-job").textContent=get("job")||"Your Professional Title";
+
+document.getElementById("v-contact").textContent=
+[get("email"),get("phone"),get("location")].filter(Boolean).join(" · ")||"Email address · Phone number · Location";
+
+document.getElementById("v-summary").textContent=get("summary")||"Your professional summary will appear here.";
+document.getElementById("v-experience").textContent=get("experience")||"Your work experience will appear here.";
+document.getElementById("v-education").textContent=get("education")||"Your education will appear here.";
+document.getElementById("v-skills").textContent=get("skills")||"Your skills will appear here.";
+}
+
+fields.forEach(id=>document.getElementById(id).addEventListener("input",updateCV));
+</script>
+</body>
+</html>
